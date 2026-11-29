@@ -1,48 +1,56 @@
 import type { BackgroundId, IraExpr, SashaExpr, StoryNode } from "./types";
 
+/** Префикс приложения: "/match/" на clsasa.ru, "/" в dev и в node-тестах (там нет import.meta.env). */
+const BASE: string = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/";
+
+/** Путь к файлу из public/ с учётом base, чтобы картинки грузились из /match/, а не из корня сайта. */
+export function asset(path: string): string {
+  return (BASE.endsWith("/") ? BASE : BASE + "/") + path.replace(/^\/+/, "");
+}
+
 export const BACKGROUNDS: Record<BackgroundId, string> = {
-  title: "/bg/title.webp",
-  street: "/bg/street.webp",
-  cafe: "/bg/cafe.webp",
-  "cafe-brick": "/bg/cafe-brick.webp",
-  park: "/bg/park.webp",
-  castle: "/bg/castle.webp",
-  car: "/bg/car.webp",
-  wheat: "/bg/wheat.webp",
-  palace: "/bg/palace.webp",
-  river: "/bg/river.webp",
-  gate: "/bg/gate.webp",
-  bison: "/bg/bison.webp",
-  red: "/bg/red.webp",
-  sunset: "/bg/sunset.webp",
-  "cg-cafe": "/bg/cg-cafe.webp",
-  "cg-car": "/bg/cg-car.webp",
-  night: "/bg/night.webp",
-  rental: "/bg/rental.webp",
-  home: "/bg/home.webp",
-  kitchen: "/bg/kitchen.webp",
-  relatives: "/bg/relatives.webp",
-  future: "/bg/future.webp",
-  drive: "/bg/drive.webp",
-  tesla: "/bg/tesla.webp",
-  "cg-alf": "/bg/cg-alf.webp",
-  novoselye: "/bg/novoselye.webp",
+  title: asset("bg/title.webp"),
+  street: asset("bg/street.webp"),
+  cafe: asset("bg/cafe.webp"),
+  "cafe-brick": asset("bg/cafe-brick.webp"),
+  park: asset("bg/park.webp"),
+  castle: asset("bg/castle.webp"),
+  car: asset("bg/car.webp"),
+  wheat: asset("bg/wheat.webp"),
+  palace: asset("bg/palace.webp"),
+  river: asset("bg/river.webp"),
+  gate: asset("bg/gate.webp"),
+  bison: asset("bg/bison.webp"),
+  red: asset("bg/red.webp"),
+  sunset: asset("bg/sunset.webp"),
+  "cg-cafe": asset("bg/cg-cafe.webp"),
+  "cg-car": asset("bg/cg-car.webp"),
+  night: asset("bg/night.webp"),
+  rental: asset("bg/rental.webp"),
+  home: asset("bg/home.webp"),
+  kitchen: asset("bg/kitchen.webp"),
+  relatives: asset("bg/relatives.webp"),
+  future: asset("bg/future.webp"),
+  drive: asset("bg/drive.webp"),
+  tesla: asset("bg/tesla.webp"),
+  "cg-alf": asset("bg/cg-alf.webp"),
+  novoselye: asset("bg/novoselye.webp"),
 };
 
 export const IRA: Record<IraExpr, string> = {
-  smile: "/sprites/ira-smile.webp",
-  laugh: "/sprites/ira-laugh.webp",
-  thoughtful: "/sprites/ira-thoughtful.webp",
-  shy: "/sprites/ira-shy.webp",
-  tender: "/sprites/ira-tender.webp",
-  surprise: "/sprites/ira-surprise.webp",
+  smile: asset("sprites/ira-smile.webp"),
+  laugh: asset("sprites/ira-laugh.webp"),
+  thoughtful: asset("sprites/ira-thoughtful.webp"),
+  shy: asset("sprites/ira-shy.webp"),
+  tender: asset("sprites/ira-tender.webp"),
+  surprise: asset("sprites/ira-surprise.webp"),
 };
 
 export const SASHA: Record<SashaExpr, string> = {
-  smile: "/sprites/sasha-smile.webp",
-  awkward: "/sprites/sasha-awkward.webp",
-  laugh: "/sprites/sasha-laugh.webp",
-  warm: "/sprites/sasha-warm.webp",
+  smile: asset("sprites/sasha-smile.webp"),
+  awkward: asset("sprites/sasha-awkward.webp"),
+  laugh: asset("sprites/sasha-laugh.webp"),
+  warm: asset("sprites/sasha-warm.webp"),
 };
 
 export const SPEAKER_NAME: Record<string, string> = {

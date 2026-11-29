@@ -32,7 +32,7 @@ export const Route = createRootRoute({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://clsasa.ru/match/" },
-      { property: "og:image", content: "https://clsasa.ru/og.jpg" },
+      { property: "og:image", content: "https://clsasa.ru/match/og.jpg" },
     ],
     links: [
       { rel: "canonical", href: "https://clsasa.ru/match/" },
