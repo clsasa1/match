@@ -37,6 +37,18 @@ export const BACKGROUNDS: Record<BackgroundId, string> = {
   novoselye: asset("bg/novoselye.webp"),
 };
 
+/**
+ * Титульный фон на весь экран через object-cover. Ширина кадра после cover это
+ * max(100vw, 100vh * 16/9): на телефоне 390×844 это ≈1501px, а не 390, поэтому sizes
+ * считает её, а не ширину вьюпорта.
+ */
+export const TITLE_SIZES = "max(100vw, calc(100vh * 16 / 9))";
+export const TITLE_SRCSET = {
+  avif: `${asset("bg/title-1200.avif")} 1200w, ${asset("bg/title-1600.avif")} 1600w`,
+  webp: `${asset("bg/title-1200.webp")} 1200w, ${asset("bg/title-1600.webp")} 1600w`,
+};
+export const TITLE_FALLBACK = asset("bg/title-1600.webp");
+
 export const IRA: Record<IraExpr, string> = {
   smile: asset("sprites/ira-smile.webp"),
   laugh: asset("sprites/ira-laugh.webp"),

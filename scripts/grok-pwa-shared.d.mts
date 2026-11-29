@@ -40,6 +40,8 @@ export type GrokHeadContext = {
   host?: string | null;
   cwd?: string;
   site?: OgSite;
+  /** vite `base`, e.g. "/match/"; og:image and banner are prefixed with it. */
+  basePath?: string;
 };
 
 export declare function readOgSite(cwd?: string): OgSite;
@@ -56,12 +58,14 @@ export declare function resolveOgTitle(
   documentTitle?: string,
 ): string;
 export declare function siteHasCustomCard(site?: OgSite): boolean;
+export declare function withBasePath(basePath: string | undefined, path: string): string;
 export declare function grokOgHeadTags(ctx?: {
   host?: string;
   appName?: string;
   site?: OgSite;
   documentTitle?: string;
   cwd?: string;
+  basePath?: string;
 }): string[];
 export declare function stripShareMetaTags(html: string): string;
 export declare function normalizeHeadContext(ctx?: GrokHeadContext): {
@@ -70,6 +74,7 @@ export declare function normalizeHeadContext(ctx?: GrokHeadContext): {
   creator: string;
   creatorId: string;
   host: string;
+  basePath: string;
   cwd: string;
   site: OgSite;
 };

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BookOpen, HelpCircle, List, Play, Settings } from "lucide-react";
-import { BACKGROUNDS } from "@/lib/vn/assets";
+import { TITLE_FALLBACK, TITLE_SIZES, TITLE_SRCSET } from "@/lib/vn/assets";
 import { loadSlots } from "@/lib/vn/save";
 import { useVN } from "@/lib/vn/store";
 
@@ -17,12 +17,18 @@ export function TitleScreen() {
 
   return (
     <div className="relative flex h-full w-full flex-col items-center justify-end overflow-hidden">
-      <img
-        src={BACKGROUNDS.title}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover ken-burns"
-        draggable={false}
-      />
+      <picture>
+        <source type="image/avif" srcSet={TITLE_SRCSET.avif} sizes={TITLE_SIZES} />
+        <source type="image/webp" srcSet={TITLE_SRCSET.webp} sizes={TITLE_SIZES} />
+        <img
+          src={TITLE_FALLBACK}
+          alt=""
+          width={1600}
+          height={900}
+          className="absolute inset-0 h-full w-full object-cover ken-burns"
+          draggable={false}
+        />
+      </picture>
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/55 to-bg/20" />
       <Snow />
       <div className="title-panel">

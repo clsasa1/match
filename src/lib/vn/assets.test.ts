@@ -34,3 +34,11 @@ test("все картинки идут через asset(), то есть чер�
     assert.match(u, /^\/(bg|sprites)\/[a-z0-9-]+\.webp$/);
   }
 });
+
+test("титул: srcset 1200/1600 через base, sizes считает ширину кадра после cover", async () => {
+  const { TITLE_SRCSET, TITLE_SIZES, TITLE_FALLBACK } = await import("./assets.ts");
+  assert.equal(TITLE_SRCSET.avif, "/bg/title-1200.avif 1200w, /bg/title-1600.avif 1600w");
+  assert.equal(TITLE_SRCSET.webp, "/bg/title-1200.webp 1200w, /bg/title-1600.webp 1600w");
+  assert.equal(TITLE_FALLBACK, "/bg/title-1600.webp");
+  assert.equal(TITLE_SIZES, "max(100vw, calc(100vh * 16 / 9))");
+});

@@ -9,5 +9,7 @@ declare module "virtual:grok-og-identity" {
       banner?: string;
       color?: string;
     };
+    /** vite `base` at build time, e.g. "/match/". */
+    basePath?: string;
   };
 }

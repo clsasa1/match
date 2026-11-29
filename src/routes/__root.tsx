@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-r
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
+import { TITLE_SIZES, TITLE_SRCSET, asset } from "@/lib/vn/assets";
 
 const APP_NAME = "Абсолютный МЭТЧ";
 
@@ -36,10 +37,13 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "canonical", href: "https://clsasa.ru/match/" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", href: asset("favicon.ico"), sizes: "48x48" },
+      { rel: "icon", type: "image/svg+xml", href: asset("favicon.svg") },
+      { rel: "apple-touch-icon", href: asset("apple-touch-icon.png") },
+      { rel: "manifest", href: asset("site.webmanifest") },
       { rel: "stylesheet", href: appCss },
-      { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      // Титул это первый экран: тянем ту же картинку, что выберет <picture>.
+      { rel: "preload", as: "image", type: "image/avif", imageSrcSet: TITLE_SRCSET.avif, imageSizes: TITLE_SIZES },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
