@@ -40,6 +40,9 @@ function injectHeadStreaming(response: Response, host: string): Response {
   const injector = createHeadInjector({
     host,
     site: grokOgIdentity.site,
+    // vite `base` baked at build time ("/match/" on clsasa.ru): og:image and the
+    // banner must point inside the app, not at the shared site root.
+    basePath: grokOgIdentity.basePath,
   });
   const transformed = response.body!.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({

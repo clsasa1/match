@@ -37,6 +37,9 @@ export const BACKGROUNDS: Record<BackgroundId, string> = {
   novoselye: asset("bg/novoselye.webp"),
 };
 
+/** Титул для экранов до 900px: 900×506 вместо 1600×900. */
+export const TITLE_SMALL = { avif: asset("bg/title-900.avif"), webp: asset("bg/title-900.webp") };
+
 export const IRA: Record<IraExpr, string> = {
   smile: asset("sprites/ira-smile.webp"),
   laugh: asset("sprites/ira-laugh.webp"),

@@ -153,22 +153,25 @@ function wrapHtmlResponses(middlewares, cwd) {
 
 export function grokPwaPlugin() {
   let root = process.cwd();
+  let basePath = "/";
   return {
     name: "app-builder:grok-pwa",
     configResolved(config) {
       root = config.root;
+      basePath = config.base || "/";
     },
     resolveId(id) {
       if (id === GROK_OG_IDENTITY_ID) return `\0${GROK_OG_IDENTITY_ID}`;
     },
     load(id) {
       if (id !== `\0${GROK_OG_IDENTITY_ID}`) return;
-      return `export const grokOgIdentity = ${JSON.stringify(snapshotOgIdentity(root))};`;
+      return `export const grokOgIdentity = ${JSON.stringify({ ...snapshotOgIdentity(root), basePath })};`;
     },
     transformIndexHtml(html) {
       return injectGrokPwaHead(html, {
         host: process.env.VITE_PUBLIC_HOSTNAME ?? "",
         cwd: root,
+        basePath,
       });
     },
     configureServer(server) {
