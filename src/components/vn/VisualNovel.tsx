@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { audio } from "@/lib/vn/audio";
-import { preloadAssets } from "@/lib/vn/assets";
+import { preloadAssets, upcomingAssetUrls } from "@/lib/vn/assets";
 import { loadEndings, loadSettings } from "@/lib/vn/save";
 import { STORY } from "@/lib/vn/story";
 import { useVN } from "@/lib/vn/store";
@@ -16,9 +16,14 @@ export function VisualNovel() {
   const overlay = useVN((s) => s.overlay);
   const rootRef = useRef<HTMLElement>(null);
 
+  const nodeId = useVN((s) => s.nodeId);
+
+  // На титуле грузится только его фон (<img> в TitleScreen). В игре — фоном подгружаем
+  // картинки ближайших узлов сюжета, а не все 36 файлов сразу.
   useEffect(() => {
-    void preloadAssets();
-  }, []);
+    if (screen !== "game") return;
+    void preloadAssets(upcomingAssetUrls(STORY, nodeId));
+  }, [screen, nodeId]);
 
   useEffect(() => {
     const settings = loadSettings();

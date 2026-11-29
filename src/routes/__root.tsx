@@ -12,7 +12,7 @@ export const Route = createRootRoute({
       {
         name: "viewport",
         content:
-          "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
+          "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
       },
       { title: APP_NAME },
       { name: "theme-color", content: "#16110e" },
@@ -25,8 +25,17 @@ export const Route = createRootRoute({
         name: "description",
         content: "Визуальная новелла об Ире и Саше: Tesla стала Тепслой, родные в Минске, Дима в Барановичах.",
       },
+      { property: "og:title", content: APP_NAME },
+      {
+        property: "og:description",
+        content: "Визуальная новелла об Ире и Саше: Tesla стала Тепслой, родные в Минске, Дима в Барановичах.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://clsasa.ru/match/" },
+      { property: "og:image", content: "https://clsasa.ru/og.jpg" },
     ],
     links: [
+      { rel: "canonical", href: "https://clsasa.ru/match/" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
